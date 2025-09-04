@@ -1,16 +1,14 @@
 import sys
 
 def sanitize_user_input() -> str:
-    """
-    get the argument and check if the argument is given
-    """
+    """get the argument and check if the argument is given"""
     if len(sys.argv) > 1:
         return ' '.join(sys.argv[1:])
     else:
         print("Arguments should be given")
 
 def traverse_input(user_input: str) -> dict:
-    """Traverse the input string and count character types."""
+    """Traverse the input string and count character types"""
     punctuation_marks = set("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~")
 
     stats = {

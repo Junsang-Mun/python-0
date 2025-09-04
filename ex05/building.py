@@ -2,10 +2,12 @@ import sys
 
 def sanitize_user_input() -> str:
     """get the argument and check if the argument is given"""
-    if len(sys.argv) > 1:
-        return ' '.join(sys.argv[1:])
+    if len(sys.argv) == 1:
+        return input("No string given. Please provide me a string: ")
+    elif len(sys.argv) != 2:
+        raise AssertionError("Exactly one argument must be provided.")
     else:
-        print("Arguments should be given")
+        return sys.argv[1]
 
 def traverse_input(user_input: str) -> dict:
     """Traverse the input string and count character types"""
